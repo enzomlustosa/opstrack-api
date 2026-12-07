@@ -15,12 +15,20 @@ API REST simples em Python/Flask para acompanhamento de chamados de TI, desenvol
 1. Crie e ative o ambiente virtual:
    ```powershell
    python -m venv venv
-   .env\Scripts\Activate.ps1
+   .\venv\Scripts\Activate.ps1
    ```
-2. Instale as dependências e o linter/hooks:
+2. Instale as dependências de desenvolvimento e ative o hook:
    ```powershell
-   pip install -r requirements.txt
-   pip install flake8 pre-commit
+   pip install -r requirements-dev.txt
    pre-commit install
    ```
-3. Antes de cada commit, o hook `flake8` executa automaticamente conforme `.flake8`.
+
+## Rodando os testes
+
+Com o ambiente virtual ativo e `requirements-dev.txt` instalado:
+
+```powershell
+pytest --cov=app --cov-report=term-missing --cov-fail-under=85
+```
+
+- **Critério de cobertura (`--cov-fail-under=85`):** O corte mínimo foi definido em **85%** porque garante cobertura integral de todas as rotas HTTP (`/`, `/status`, `/tickets`, `/usuarios`, `/version`) sem exigir cobertura artificial do bloco `if __name__ == '__main__':` (`app.run(debug=True)`), que só executa quando o servidor é iniciado manualmente fora do `test_client()`.
