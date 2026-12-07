@@ -22,6 +22,15 @@ def tickets():
     return jsonify({'tickets': chamados})
 
 
+@app.route('/usuarios')
+def usuarios():
+    lista = [
+        {'id': 1, 'nome': 'Ana Silva'},
+        {'id': 2, 'nome': 'Carlos Souza'},
+    ]
+    return jsonify({'usuarios': lista})
+
+
 @app.route('/version')
 def version():
     return jsonify({'versao': '0.1.0'})
