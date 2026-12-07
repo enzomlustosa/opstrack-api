@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return jsonify({'servico': 'OpsTrack API', 'status': 'online'})
+    return jsonify({'servico': 'OpsTrack API', 'status': 'no ar'})
 
 
 @app.route('/status')
