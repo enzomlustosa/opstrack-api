@@ -34,3 +34,25 @@ pytest --cov=app --cov-report=term-missing --cov-fail-under=85
 ```
 
 - **Critério de cobertura (`--cov-fail-under=85`):** O corte mínimo foi definido em **85%** porque garante cobertura integral de todas as rotas HTTP (`/`, `/status`, `/tickets`, `/usuarios`, `/version`) sem exigir cobertura artificial do bloco `if __name__ == '__main__':` (`app.run(debug=True)`), que só executa quando o servidor é iniciado manualmente fora do `test_client()`.
+
+## Rodando com Docker
+
+1. Construa a imagem na raiz do projeto:
+   ```bash
+   docker build -t opstrack-api:0.1.0 .
+   ```
+2. Suba o container em segundo plano publicando a porta `8000` do host para a porta `8000` do container:
+   ```bash
+   docker run -d --name opstrack -p 8000:8000 opstrack-api:0.1.0
+   ```
+3. Teste a API e confira a saúde/usuário do container:
+   ```bash
+   curl http://localhost:8000/status
+   docker ps
+   docker exec opstrack whoami
+   ```
+4. Para parar e remover o container ao finalizar:
+   ```bash
+   docker stop opstrack
+   docker rm -f opstrack
+   ```
