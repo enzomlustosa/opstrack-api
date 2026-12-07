@@ -13,5 +13,14 @@ def status():
     return jsonify({'status': 'ok'})
 
 
+@app.route('/tickets')
+def tickets():
+    chamados = [
+        {'id': 1, 'titulo': 'Impressora do 3o andar sem toner'},
+        {'id': 2, 'titulo': 'VPN caindo para usuarios remotos'},
+    ]
+    return jsonify({'tickets': chamados})
+
+
 if __name__ == '__main__':
     app.run(debug=True)
