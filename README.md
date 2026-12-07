@@ -1,3 +1,5 @@
+![CI](https://github.com/enzomlustosa/opstrack-api/actions/workflows/ci.yml/badge.svg)
+
 # OpsTrack API
 
 API REST simples em Python/Flask para acompanhamento de chamados de TI, desenvolvida ao longo das aulas de Integração e Entrega Contínua (ISW-032).
