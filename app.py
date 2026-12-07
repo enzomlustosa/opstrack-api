@@ -22,5 +22,10 @@ def tickets():
     return jsonify({'tickets': chamados})
 
 
+@app.route('/version')
+def version():
+    return jsonify({'versao': '0.1.0'})
+
+
 if __name__ == '__main__':
     app.run(debug=True)
