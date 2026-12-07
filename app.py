@@ -14,7 +14,7 @@ def home():
 
 @app.route('/status')
 def status():
-    return jsonify({'status': 'ok'})
+    return jsonify({'status': 'oks'})
 
 
 @app.route('/tickets')
